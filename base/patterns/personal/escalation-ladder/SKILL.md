@@ -18,7 +18,7 @@ origin-url: null
 stance: null
 status: experimental
 related: [data-diode-list-control, explain-from-the-record, stand-up-the-instrument]
-builds-on: [delegation-of-authority, step-up-authentication, learning-to-defer, conformal-risk-control, independent-protection-layers, n-version-programming, chain-of-responsibility]
+builds-on: [delegation-of-authority, step-up-authentication, one-way-two-way-door, learning-to-defer, conformal-risk-control, independent-protection-layers, n-version-programming, chain-of-responsibility]
 supersedes: null
 superseded-by: null
 visibility: public
@@ -82,9 +82,10 @@ claim ─► deterministic ─► classifier ─► independent ─► person �
   would give, and mixed families 0.43 to 0.44. Whoever makes a claim never grants it.
 - **A refusal says what would satisfy the rung.** Feed back the failing cases, the known-wrong
   bounds or the assurance level required, cap the rounds, then hold for a person.
-- **Reversibility decides what a gray result blocks.** An uncertain result holds an action that
-  cannot be undone (submit, publish, deploy, spend) and becomes an audit after the fact for one
-  that can (a merge to `main` that can be reverted).
+- **Reversibility decides what a gray result blocks.** An uncertain result holds a one-way
+  door, an action that cannot be undone (submit, publish, deploy, spend), and becomes an audit
+  after the fact at a two-way door (a merge to `main` that can be reverted).
+  `data-diode-list-control` applies this to egress, where every boundary is a one-way door.
 - **Authority is granted in writing, scoped and time-limited.** A standing approval names the
   claim classes, the window ("days 2 to 6, one night"), its preconditions and the conditions that
   stop it, and lapses on its end date. Sub-delegate one level only, in writing, with an end date.
@@ -153,6 +154,12 @@ claim ─► deterministic ─► classifier ─► independent ─► person �
   it ([RFC 9470](https://www.rfc-editor.org/rfc/rfc9470.html)). Takes the refusal that names what
   would satisfy it. Departs in escalating to a different verifier rather than asking the same party
   for stronger proof.
+- One-way and two-way doors. Jeff Bezos's 2015 letter to Amazon shareholders separates
+  decisions that are "irreversible or nearly irreversible" (one-way doors, Type 1) from those a
+  small group can make quickly and reverse (two-way doors, Type 2)
+  ([2015 letter](https://ir.aboutamazon.com/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF)).
+  Takes the reversibility test that decides what a gray result holds. Departs in applying it
+  to each claim's action rather than to a decision as a whole.
 - Learning to defer. A model learns when to hand a case to an expert (Mozannar and Sontag,
   ICML 2020, [arXiv 2006.01862](https://arxiv.org/abs/2006.01862)). Departs in making deferral one
   rung among several, with the policy rather than the model deciding which classes may be decided
